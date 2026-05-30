@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Enrollment Form | SCHOOL-DB</title>
+
+  <!-- Bootstrap 5 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <!-- Google Fonts: Playfair Display + DM Sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header">
+    <div class="header-accent"></div>
+    <div class="container">
+      <div class="header-inner d-flex align-items-center justify-content-between">
+        <div class="brand">
+          <div class="brand-icon">
+            <i class="bi bi-mortarboard-fill"></i>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">ScholarTrack</span>
+            <span class="brand-sub">Enrollment Management System</span>
+          </div>
+        </div>
+        <div class="db-badge">
+          <i class="bi bi-database-fill-check me-1"></i>
+          SCHOOL-DB &nbsp;·&nbsp; STUDENT-TABLE
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== MAIN ===================== -->
+  <main class="main-wrap">
+    <div class="container">
+
+      <!-- Page title -->
+      <div class="page-heading">
+        <h1 class="page-title">Student Enrollment Form</h1>
+        <p class="page-sub">Enter a Roll No to look up an existing record, or add a new student to the registry.</p>
+      </div>
+
+      <!-- Status Message Banner -->
+      <div id="statusBanner" class="status-banner d-none" role="alert"></div>
+
+      <!-- Card -->
+      <div class="form-card">
+
+        <!-- Card top stripe -->
+        <div class="card-stripe"></div>
+
+        <div class="card-body-inner">
+
+          <!-- ---- ROLL NO (always enabled) ---- -->
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="field-group primary-field">
+                <label for="rollNo" class="field-label">
+                  <i class="bi bi-key-fill me-1"></i> Roll No
+                  <span class="required-dot" title="Primary Key">PK</span>
+                </label>
+                <input
+                  type="text"
+                  id="rollNo"
+                  class="field-input"
+                  placeholder="e.g. 2024001"
+                  autocomplete="off"
+                  maxlength="20"
+                />
+                <p class="field-hint">Primary key — enter to look up or create</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- ---- DIVIDER ---- -->
+          <div class="section-divider">
+            <span>Student Details</span>
+          </div>
+
+          <!-- ---- FORM FIELDS ---- -->
+          <div class="row g-4">
+
+            <!-- Full Name -->
+            <div class="col-md-6">
+              <div class="field-group">
+                <label for="fullName" class="field-label">
+                  <i class="bi bi-person-fill me-1"></i> Full Name
+                </label>
+                <input
+                  type="text"
+                  id="fullName"
+                  class="field-input"
+                  placeholder="e.g. Priya Sharma"
+                  disabled
+                  maxlength="100"
+                />
+              </div>
+            </div>
+
+            <!-- Class -->
+            <div class="col-md-3">
+              <div class="field-group">
+                <label for="class" class="field-label">
+                  <i class="bi bi-layers-fill me-1"></i> Class
+                </label>
+                <input
+                  type="text"
+                  id="class"
+                  class="field-input"
+                  placeholder="e.g. 10-A"
+                  disabled
+                  maxlength="20"
+                />
+              </div>
+            </div>
+
+            <!-- Birth Date -->
+            <div class="col-md-3">
+              <div class="field-group">
+                <label for="birthDate" class="field-label">
+                  <i class="bi bi-calendar3 me-1"></i> Birth Date
+                </label>
+                <input
+                  type="date"
+                  id="birthDate"
+                  class="field-input"
+                  disabled
+                />
+              </div>
+            </div>
+
+            <!-- Address -->
+            <div class="col-12">
+              <div class="field-group">
+                <label for="address" class="field-label">
+                  <i class="bi bi-geo-alt-fill me-1"></i> Address
+                </label>
+                <textarea
+                  id="address"
+                  class="field-input field-textarea"
+                  placeholder="Full residential address"
+                  disabled
+                  rows="2"
+                  maxlength="300"
+                ></textarea>
+              </div>
+            </div>
+
+            <!-- Enrollment Date -->
+            <div class="col-md-4">
+              <div class="field-group">
+                <label for="enrollmentDate" class="field-label">
+                  <i class="bi bi-calendar-check-fill me-1"></i> Enrollment Date
+                </label>
+                <input
+                  type="date"
+                  id="enrollmentDate"
+                  class="field-input"
+                  disabled
+                />
+              </div>
+            </div>
+
+          </div><!-- /row -->
+
+          <!-- ---- ACTION BUTTONS ---- -->
+          <div class="action-bar">
+            <button id="saveBtn" class="btn-action btn-save" disabled>
+              <i class="bi bi-floppy-fill me-2"></i>Save Student
+            </button>
+            <button id="updateBtn" class="btn-action btn-update" disabled>
+              <i class="bi bi-pencil-square me-2"></i>Update Record
+            </button>
+            <button id="resetBtn" class="btn-action btn-reset" disabled>
+              <i class="bi bi-arrow-counterclockwise me-2"></i>Reset
+            </button>
+          </div>
+
+        </div><!-- /card-body-inner -->
+      </div><!-- /form-card -->
+
+      <!-- ---- INFO CARDS ---- -->
+      <div class="row g-3 info-row">
+        <div class="col-md-4">
+          <div class="info-tile">
+            <i class="bi bi-1-circle-fill info-icon"></i>
+            <div>
+              <strong>Enter Roll No</strong>
+              <p>Type the Roll No and press Tab or Enter to check the database.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="info-tile">
+            <i class="bi bi-2-circle-fill info-icon"></i>
+            <div>
+              <strong>New Record</strong>
+              <p>If Roll No doesn't exist, fill in the details and click <em>Save Student</em>.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="info-tile">
+            <i class="bi bi-3-circle-fill info-icon"></i>
+            <div>
+              <strong>Existing Record</strong>
+              <p>Data will auto-fill. Edit fields and click <em>Update Record</em> to save changes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /container -->
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container text-center">
+      <span>Powered by <strong>JsonPowerDB</strong> &nbsp;·&nbsp; Built with Bootstrap 5 &amp; jQuery</span>
+    </div>
+  </footer>
+
+  <!-- ===================== SCRIPTS ===================== -->
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <!-- Bootstrap JS bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!--
+    jpdb-commons.js — JsonPowerDB helper library.
+    In a real deployment, host this file locally or use the official CDN.
+    Source: https://login2explore.com/jpdb/resources/js/0.0.3/jpdb-commons.js
+  -->
+  <script src="https://login2explore.com/jpdb/resources/js/0.0.3/jpdb-commons.js"></script>
+
+  <!-- Our application logic -->
+  <script src="js/index.js"></script>
+
+</body>
+</html>
